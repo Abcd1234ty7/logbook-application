@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Stationary Logbook - Entry</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <img src="education.png" alt="Logo" class="header-logo">
+                    <h1>LTSM Order for Stationary</h1>
+                </div>
+                <div class="user-info">
+                    <div class="user-details">
+                        <div class="user-name" id="userName">User Name</div>
+                        <div class="user-role" id="userRole">Role</div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="success-message" id="successMessage">
+                Order logged successfully!
+            </div>
+
+            <div class="logbook-form">
+                <h2 class="form-title">New Stationary Order Entry</h2>
+
+                <form id="orderForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orderDate">Date *</label>
+                            <input type="date" id="orderDate" name="orderDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="schoolName">School Name *</label>
+                            <input type="text" id="schoolName" name="schoolName" required
+                                placeholder="Enter school name">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emisNo">EMIS No</label>
+                            <input type="text" id="emisNo" name="emisNo" placeholder="Enter EMIS number">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="district">District *</label>
+                            <input type="text" id="district" name="district" required placeholder="Enter district">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="areaOffice">Area Office *</label>
+                            <input type="text" id="areaOffice" name="areaOffice" required
+                                placeholder="Enter area office">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="itemDescription">Item Description *</label>
+                            <textarea id="itemDescription" name="itemDescription" required
+                                placeholder="Describe the stationary items ordered"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quantity">Quantity *</label>
+                            <input type="number" id="quantity" name="quantity" required min="1"
+                                placeholder="Enter quantity">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="unitPrice">Unit Price (R)</label>
+                            <input type="number" id="unitPrice" name="unitPrice" step="0.01" min="0" placeholder="0.00">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="totalAmount">Total Amount (R)</label>
+                            <input type="number" id="totalAmount" name="totalAmount" step="0.01" min="0"
+                                placeholder="0.00" readonly>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="supplier">Supplier</label>
+                            <input type="text" id="supplier" name="supplier" placeholder="Enter supplier name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderStatus">Order Status *</label>
+                            <select id="orderStatus" name="orderStatus" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Approved">Approved</option>
+                                <option value="Delivered">Delivered</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="error-message" id="formError"></div>
+
+                    <button type="submit" class="btn-submit">Submit Order</button>
+                </form>
+            </div>
+
+            <div class="orders-section">
+                <h2 class="form-title">Recent Orders</h2>
+                <table class="orders-table" id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>School Name</th>
+                            <th>District</th>
+                            <th>Item Description</th>
+                            <th>Quantity</th>
+                            <th>Total Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody">
+                        <!-- Orders will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="logbook.js"></script>
+</body>
+
+</html>

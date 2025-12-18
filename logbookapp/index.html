@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Stationary Logbook - Login</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo-container">
+                <img src="education.png" alt="Education Logo" class="logo">
+            </div>
+            <h1>Stationary Logbook System</h1>
+            <p class="subtitle">LTSM Order Management</p>
+
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" name="role" required>
+                        <option value="">Select your role</option>
+                        <option value="Principal">Principal</option>
+                        <option value="Administrator">Administrator</option>
+                        <option value="EA">EA (Executive Assistant)</option>
+                    </select>
+                </div>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <button type="submit" class="btn-login">Login</button>
+            </form>
+
+            <div class="info-box">
+                <p><strong>Default Login Credentials:</strong></p>
+                <p>Username: <code>principal1</code> / <code>admin1</code> / <code>ea1</code></p>
+                <p>Password: <code>password123</code></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>
